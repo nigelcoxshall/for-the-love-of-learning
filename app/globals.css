@@ -1,0 +1,6 @@
+@import "tailwindcss";
+:root { --background:#fbfaf7; --foreground:#263534; }
+@theme inline { --color-background:var(--background); --color-foreground:var(--foreground); --font-sans:var(--font-manrope); --font-serif:var(--font-fraunces); }
+body { background:var(--background); color:var(--foreground); font-family:var(--font-manrope),Arial,sans-serif; }
+::selection { background:#cfe1d9; color:#203432; }
+@layer components { .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-[#66847a]; } .focus-ring { @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b77b54]; } }
