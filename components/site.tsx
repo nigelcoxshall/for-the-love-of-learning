@@ -1,7 +1,70 @@
-"use client";
-import Image from "next/image"; import Link from "next/link"; import { useState } from "react";
-export function Header(){return <header className="border-b border-divider"><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-8"><Link href="/" className="flex items-center gap-3"><Image src="/love_learning_logo.png" alt="For the Love of Learning" width={160} height={54} className="h-auto w-[130px] sm:w-[160px]" priority /></Link><nav className="hidden items-center gap-6 text-sm font-bold text-copy md:flex"><Link href="/assessments/dyslexia">Dyslexia</Link><Link href="/assessments/dyscalculia">Dyscalculia</Link><Link href="/about">About Suzanne</Link><Link href="/faqs">FAQs</Link><Link href="/contact" className="rounded-full bg-action px-5 py-3 text-white">Make an enquiry</Link></nav><Link href="/contact" className="rounded-full border border-action px-4 py-2 text-sm font-bold text-brand md:hidden">Enquire</Link></div></header>}
-export function Footer(){return <footer className="border-t border-divider bg-mist px-5 py-12"><div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-3"><div><Image src="/love_learning_logo.png" alt="For the Love of Learning" width={160} height={54} className="h-auto w-[150px]" /><p className="mt-3 text-sm leading-6 text-copy">Thoughtful assessment for children, young people and families in Jersey.</p></div><div><p className="eyebrow">Explore</p><div className="mt-4 grid gap-3 text-sm font-bold"><Link href="/assessments/dyslexia">Dyslexia assessments</Link><Link href="/assessments/dyscalculia">Dyscalculia assessments</Link><Link href="/faqs">FAQs</Link></div></div><div><p className="eyebrow">Start a conversation</p><p className="mt-4 text-sm leading-6">Suzanne Coxshall · 07797 817574 · suzanne.coxshall@gmail.com</p><Link href="/contact" className="mt-3 inline-block font-bold text-brand underline">Make an enquiry →</Link></div></div><p className="mx-auto mt-10 max-w-7xl border-t border-divider pt-5 text-xs text-copy">© 2026 For the Love of Learning · Jersey, Channel Islands</p></footer>}
-export function Shell({children}:{children:React.ReactNode}){return <><Header/><main className="flex-1">{children}</main><Footer/></>}
-export function Cta(){return <section className="bg-banner px-5 py-16"><div className="mx-auto max-w-5xl"><p className="eyebrow text-highlight">The next step</p><h2 className="mt-3 max-w-xl font-serif text-4xl text-white">You do not have to work it out alone.</h2><p className="mt-4 max-w-xl leading-7 text-panel">A conversation can help you decide what would be most useful for your child.</p><Link href="/contact" className="mt-7 inline-block rounded-full bg-highlight px-6 py-4 font-bold text-foreground">Make an enquiry →</Link></div></section>}
-export function Form(){const [sent,setSent]=useState(false); if(sent)return <div className="rounded-3xl bg-mist p-8"><p className="eyebrow">Thank you</p><h2 className="mt-3 font-serif text-3xl">Your enquiry is ready to send.</h2><p className="mt-4 leading-7">This demonstration form is not connected to email or data storage yet. Add confirmed contact details and a secure form service before launch.</p><button onClick={()=>setSent(false)} className="mt-5 font-bold text-brand underline">Send another enquiry</button></div>; return <form onSubmit={e=>{e.preventDefault();setSent(true)}} className="grid gap-5"><div className="grid gap-5 sm:grid-cols-2"><label className="grid gap-2 text-sm font-bold">Your name<input required className="rounded-xl border border-control bg-white px-4 py-3 font-normal" placeholder="Your name"/></label><label className="grid gap-2 text-sm font-bold">Email address<input required type="email" className="rounded-xl border border-control bg-white px-4 py-3 font-normal" placeholder="you@example.com"/></label></div><label className="grid gap-2 text-sm font-bold">What would you like to discuss?<select className="rounded-xl border border-control bg-white px-4 py-3 font-normal"><option>Dyslexia assessment</option><option>Dyscalculia assessment</option><option>Not sure — I have some concerns</option></select></label><label className="grid gap-2 text-sm font-bold">A little more about your enquiry<textarea required rows={5} className="rounded-xl border border-control bg-white px-4 py-3 font-normal" placeholder="Tell us briefly what you have noticed..."/></label><button className="w-fit rounded-full bg-action px-6 py-3.5 font-bold text-white">Submit enquiry →</button><p className="text-xs leading-5 text-copy">Please do not include sensitive personal information. This visual prototype does not transmit or store your details.</p></form>}
+import Image from 'next/image';
+import Link from 'next/link';
+
+export function Header() {
+  return <header>
+    <Link href="/"><Image src="/flol.png" alt="For the Love of Learning – home" width={1750} height={680} preload /></Link>
+    <nav aria-label="Main">
+      <Link href="/about">About me</Link>
+      <Link href="/assessments/dyslexia">Dyslexia</Link>
+      <Link href="/assessments/dyscalculia">Dyscalculia</Link>
+      <Link href="/assessments">How it works</Link>
+      <Link href="/faqs">FAQs</Link>
+      <Link className="button" href="/contact">Contact me</Link>
+    </nav>
+  </header>;
+}
+
+export function ContactDetails() {
+  return <address>
+    <a href="tel:+447797817574">07797 817574</a>
+    <a href="mailto:suzanne.coxshall@gmail.com">suzanne.coxshall@gmail.com</a>
+  </address>;
+}
+
+export function Footer() {
+  return <footer>
+    <Link href="/">For the Love of Learning</Link>
+    <p>Suzanne Coxshall · St Mary, Jersey</p>
+    <ContactDetails />
+    <Link href="/contact#privacy">Privacy &amp; website terms</Link>
+  </footer>;
+}
+
+type Content = { title: string; children: React.ReactNode };
+export function Intro({ title, children }: Content) {
+  return <div className="intro"><div className="wrap">
+    <h1>{title}</h1>{children}
+  </div></div>;
+}
+
+export function NextSteps() {
+  return <div className="actions">
+    <Link className="button" href="/contact">Ask me about an assessment</Link>
+    <Link href="/assessments">What an assessment involves →</Link>
+  </div>;
+}
+
+export function Signs({ title, children }: Content) {
+  return <section><h3>{title}</h3><ul>{children}</ul></section>;
+}
+
+export function Guide({ name, intro, definition, children }: {
+  name: string; intro: string; definition: string; children: React.ReactNode;
+}) {
+  return <>
+    <Intro title={`What is ${name}?`}><p>{intro}</p></Intro>
+    <article className="wrap">
+      <p>{name === 'dyslexia' ? 'Dyslexia' : 'Dyscalculia'} is a specific learning difficulty that can run in families. It can affect people of all abilities and is not a measure of intelligence.</p>
+      <details><summary>Read the full {name === 'dyslexia' ? 'Delphi definition adopted by SASC' : 'SASC definition'}</summary>
+        <blockquote>“{definition}”</blockquote><p>SASC, 2025</p>
+      </details>
+      <h2>What might I notice?</h2>
+      <p>People with {name} may experience some of the following difficulties.</p>
+      <div className="cards">{children}</div>
+      <h2>Would an assessment help?</h2>
+      <p>These signs alone don’t tell us whether your child has {name}. If you recognise some of them, tell me what you’ve noticed at home and what your child’s teacher has seen in class. We can talk about whether an assessment would help.</p>
+      <NextSteps />
+    </article>
+  </>;
+}

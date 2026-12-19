@@ -1,3 +1,35 @@
-import { Shell, Cta } from "@/components/site";
-const data={dyslexia:{title:"Dyslexia assessments",intro:"A careful assessment can help explain patterns in reading, spelling and writing — and show what support is likely to help.",what:"Dyslexia is a learning difference that can affect reading and spelling, alongside processing, memory and organisation. It is not a measure of intelligence.",signs:["Slow or effortful reading","Persistent spelling difficulties","Difficulty remembering sequences or instructions","A gap between ideas and written work"]},dyscalculia:{title:"Dyscalculia assessments",intro:"Understanding number and mathematical thinking can replace frustration with practical, individual support.",what:"Dyscalculia is a learning difference affecting the understanding and use of numbers and mathematical concepts. It can look different from one learner to another.",signs:["Difficulty developing number sense","Uncertainty with basic facts and calculations","Trouble reading clocks, timetables or money","Mathematics causes disproportionate anxiety"]}};
-export default function Page(){const d=data.dyslexia; return <Shell><section className="bg-mist px-5 py-20"><div className="mx-auto max-w-4xl lg:px-8"><p className="eyebrow">Specialist assessment</p><h1 className="mt-4 font-serif text-5xl text-foreground sm:text-6xl">{d.title}</h1><p className="mt-6 max-w-2xl text-xl leading-8 text-copy">{d.intro}</p></div></section><section className="px-5 py-20"><div className="mx-auto grid max-w-5xl gap-14 lg:grid-cols-2 lg:px-8"><div><p className="eyebrow">What it means</p><h2 className="mt-4 font-serif text-4xl">A fuller picture of how your child learns.</h2><p className="mt-5 leading-8 text-copy">{d.what}</p></div><div><p className="eyebrow">Things you may notice</p><ul className="mt-5 grid gap-3">{d.signs.map(s=><li key={s} className="rounded-2xl border border-divider p-5 font-semibold text-copy">{s}</li>)}</ul></div></div></section><section className="bg-panel px-5 py-20"><div className="mx-auto max-w-5xl lg:px-8"><p className="eyebrow">What happens next</p><h2 className="mt-4 font-serif text-4xl">A supportive process, explained clearly.</h2><div className="mt-10 grid gap-5 sm:grid-cols-3">{["A conversation","The assessment","A practical report"].map((x,i)=><div key={x} className="rounded-3xl bg-white p-7"><span className="text-sm font-bold text-action">0{i+1}</span><h3 className="mt-4 font-serif text-2xl">{x}</h3><p className="mt-3 leading-6 text-copy">Details of the session and outcomes will be confirmed with you before booking.</p></div>)}</div><p className="mt-8 max-w-2xl leading-7 text-copy">Afterwards, you will receive a clear explanation of findings and suggested next steps. The assessment fee is £800, with the report format and timescale confirmed before an assessment is arranged.</p></div></section><Cta/></Shell>}
+import { Guide, Signs } from '@/components/site';
+
+export const metadata = { title: 'Dyslexia assessments in Jersey' };
+const definition = 'as a set of processing difficulties that affect the acquisition of reading and spelling. In dyslexia, some or all aspects of literacy attainment are weak in relation to age, standard teaching and instruction, and level of other attainments. Across all languages, difficulties in reading fluency and spelling are key markers of dyslexia. Dyslexic difficulties exist on a continuum and can be experienced to various degrees of severity. The nature and developmental trajectory of dyslexia depend on multiple genetic and environmental influences. Dyslexia can affect the acquisition of other skills, such as mathematics, reading comprehension or learning another language. The most commonly observed cognitive impairment in dyslexia is a difficulty in phonological processing (i.e., in phonological awareness, phonological processing speed or phonological memory). However, phonological difficulties do not fully explain the variability that is observed. Working memory, processing speed and orthographic skills can contribute to the impact of dyslexia. Dyslexia frequently co-occurs with one or more other developmental difficulties, including developmental language disorder, dyscalculia, ADHD, and developmental coordination disorder.';
+
+export default function Dyslexia() {
+  return <Guide name="dyslexia" definition={definition} intro="Dyslexia affects how we learn to read and spell. Your child may have plenty to say about a story you’ve read together but find it difficult to read the same story independently.">
+    <Signs title="Reading">
+      <li>Lose their place or read slowly and hesitantly.</li>
+      <li>Find it difficult to sound out unfamiliar words.</li>
+      <li>Guess at words, miss some out or add words that aren’t there.</li>
+      <li>Read aloud with little or no expression.</li>
+      <li>Struggle to remember or understand what they’ve just read.</li>
+    </Signs>
+    <Signs title="Speaking and writing">
+      <li>Have a history of delayed speech or speech difficulties and find it hard to recognise rhymes.</li>
+      <li>Express themselves more easily in speech than in writing.</li>
+      <li>Spell words as they sound.</li>
+      <li>Confuse similar letters such as p, b and q.</li>
+      <li>Find handwriting, grammar or punctuation difficult.</li>
+    </Signs>
+    <Signs title="Memory and concentration">
+      <li>Find it hard to follow instructions.</li>
+      <li>Struggle to recall facts.</li>
+      <li>Find it difficult to do more than one thing at a time.</li>
+      <li>Take a long time to complete their work.</li>
+    </Signs>
+    <Signs title="Everyday activities">
+      <li>Confuse left and right.</li>
+      <li>Find it difficult to organise their belongings or work.</li>
+      <li>Have difficulties with coordination.</li>
+      <li>Struggle with timekeeping.</li>
+    </Signs>
+  </Guide>;
+}

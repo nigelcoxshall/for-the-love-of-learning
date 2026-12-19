@@ -1,3 +1,3 @@
 # For the Love of Learning
 
-Use the shared colours in `app/globals.css`. Pair navy headings with blue-grey copy on white or mist backgrounds. Use panel blue for supporting sections and highlight blue for the quote surround. Primary buttons use white on action blue; on dark banners use navy on highlight blue instead. Keep the original logo colours.
+Use the supplied pink script and hearts on white, EB Garamond throughout, blush backgrounds, plum ink and deep raspberry links and buttons. Reserve bright pink for decoration. Keep paragraphs short and write in Suzanne’s voice, with technical definitions behind clear summaries.

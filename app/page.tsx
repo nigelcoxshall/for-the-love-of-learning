@@ -1,3 +1,29 @@
-import Link from "next/link"; import { Shell, Cta } from "@/components/site";
-const signs=["Reading, spelling or writing feels unusually difficult","Mathematics causes worry or avoidance","Schoolwork takes much longer than expected","Confidence has changed despite plenty of effort"];
-export default function Home(){return <Shell><section className="bg-mist"><div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-8 lg:py-28"><div><p className="eyebrow">Specialist assessments in Jersey</p><h1 className="mt-5 max-w-3xl font-serif text-5xl leading-[1.02] text-foreground sm:text-7xl">Understanding how your child learns can change everything.</h1><p className="mt-7 max-w-xl text-lg leading-8 text-copy">Warm, thoughtful dyslexia and dyscalculia assessments for children and young people — giving families clarity, confidence and a practical way forward.</p><div className="mt-9 flex flex-wrap gap-4"><Link href="/contact" className="rounded-full bg-action px-6 py-4 font-bold text-white">Start a conversation →</Link><Link href="/assessments/dyslexia" className="rounded-full border border-control px-6 py-4 font-bold text-brand">Explore assessments</Link></div></div><div className="rounded-[10rem_10rem_2rem_2rem] bg-highlight p-8 pt-24"><div className="rounded-3xl bg-background p-8 shadow-xl"><p className="text-6xl text-action">“</p><p className="font-serif text-3xl leading-tight text-foreground">Every learner deserves to be understood.</p><p className="mt-6 text-sm font-bold text-brand">For the Love of Learning</p></div></div></div></section><section className="px-5 py-20 sm:py-28"><div className="mx-auto max-w-7xl lg:px-8"><p className="eyebrow">Could this be your child?</p><h2 className="mt-4 max-w-2xl font-serif text-4xl text-foreground">The signs are not always easy to explain.</h2><p className="mt-5 max-w-2xl text-lg leading-8 text-copy">You may know your child is working hard, but something still feels more difficult than it should. An assessment can help turn those observations into understanding.</p><div className="mt-10 grid gap-3 sm:grid-cols-2">{signs.map((s,i)=><div key={s} className="rounded-2xl border border-divider bg-white p-5 font-semibold leading-6 text-copy"><span className="mr-3 text-action">0{i+1}</span>{s}</div>)}</div></div></section><section className="bg-panel px-5 py-20"><div className="mx-auto max-w-7xl lg:px-8"><p className="eyebrow">Choose a starting point</p><h2 className="mt-4 font-serif text-4xl text-foreground">A specialist assessment can bring clarity.</h2><div className="mt-10 grid gap-5 sm:grid-cols-2"><Link href="/assessments/dyslexia" className="rounded-3xl bg-white p-7"><p className="font-bold text-action">01 · Reading and literacy</p><h3 className="mt-4 font-serif text-2xl">Dyslexia assessments →</h3><p className="mt-3 leading-6 text-copy">Explore patterns in reading, spelling, writing and processing.</p></Link><Link href="/assessments/dyscalculia" className="rounded-3xl bg-white p-7"><p className="font-bold text-action">02 · Numbers and maths</p><h3 className="mt-4 font-serif text-2xl">Dyscalculia assessments →</h3><p className="mt-3 leading-6 text-copy">Understand persistent difficulty with numbers and mathematical ideas.</p></Link></div></div></section><section className="px-5 py-20"><div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:px-8 lg:items-center"><div className="rounded-[3rem] bg-panel p-12"><p className="font-serif text-6xl text-brand">Suzanne</p><p className="mt-4 text-sm font-bold uppercase tracking-widest text-brand">Assessor · Listener · Guide</p></div><div><p className="eyebrow">A human approach</p><h2 className="mt-4 font-serif text-4xl">A calm place to ask the questions you have been carrying.</h2><p className="mt-5 leading-8 text-copy">Suzanne works with children, young people and families to understand learning differences with care and without judgement.</p><Link href="/about" className="mt-6 inline-block font-bold text-brand underline">Meet Suzanne →</Link></div></div></section><Cta/></Shell>}
+import Link from 'next/link';
+import { Intro, NextSteps } from '@/components/site';
+
+export default function Home() {
+  return <>
+    <Intro title="Dyslexia and dyscalculia assessments in Jersey">
+      <p>I’m Suzanne Coxshall. I’ve been teaching for over 20 years and specialise in helping children who find reading, spelling or maths difficult.</p>
+      <NextSteps />
+    </Intro>
+    <article className="wrap">
+      <h2>What have you noticed at home?</h2>
+      <p>Perhaps your child can tell you a wonderful story but struggles to write it down. Or you’ve spent the evening practising times tables together and by the morning it’s as though you’d never looked at them.</p>
+      <p>It can be hard to know when to ask for help. Here are some of the things I look for.</p>
+      <div className="cards">
+        <section><h3>Reading and spelling</h3>
+          <p>Does your child lose their place when reading, guess at words or spell the same word several different ways?</p>
+          <Link href="/assessments/dyslexia">What is dyslexia? →</Link>
+        </section>
+        <section><h3>Numbers and maths</h3>
+          <p>Does your child find it difficult to work out which number is bigger, tell the time or count out money?</p>
+          <Link href="/assessments/dyscalculia">What is dyscalculia? →</Link>
+        </section>
+      </div>
+      <h2>How can I help?</h2>
+      <p>I teach part time in Jersey and carry out assessments at my home in St Mary. I want to understand what your child enjoys and does well, as well as what they find difficult. That helps me suggest ways to support them at home and at school.</p>
+      <Link href="/about">A little more about me →</Link>
+    </article>
+  </>;
+}

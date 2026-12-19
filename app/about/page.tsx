@@ -1,1 +1,17 @@
-import { Shell, Cta } from "@/components/site"; export default function Page(){return <Shell><section className="bg-mist px-5 py-20"><div className="mx-auto max-w-4xl lg:px-8"><p className="eyebrow">About Suzanne</p><h1 className="mt-4 font-serif text-5xl text-foreground sm:text-6xl">Professional, thoughtful and on your side.</h1><p className="mt-6 max-w-2xl text-xl leading-8 text-copy">For the Love of Learning is built around listening carefully to children and families, then making learning differences easier to understand.</p></div></section><section className="px-5 py-20"><div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-2 lg:px-8"><div className="rounded-[3rem] bg-panel p-12"><p className="font-serif text-6xl text-brand">Suzanne</p><p className="mt-4 font-bold uppercase tracking-widest text-brand">Qualifications and experience</p></div><div><p className="eyebrow">A person-centred approach</p><h2 className="mt-4 font-serif text-4xl">Making space for the whole learner.</h2><p className="mt-5 leading-8 text-copy">Suzanne is a qualified teacher and specialist assessor with experience across primary and secondary education in Jersey and overseas. She currently teaches Year 2 and has worked in SEN support, specialist assessment and professional report writing. Her approach is calm, respectful and clear, helping children feel understood rather than judged.</p><p className="mt-5 leading-8 text-copy">She holds Level 7 qualifications in dyscalculia assessment, dyslexia professional report writing and access arrangements (CPT3A), and is a British Dyslexia Association and Dyscalculia Association Specialist Tutor. Suzanne is currently studying an MSc in Psychology and holds Qualified Teacher Status (QTS). Families are kept informed about what to expect, what the results mean and which next steps may be useful.</p></div></div></section><Cta/></Shell>}
+import { Intro, NextSteps } from '@/components/site';
+
+export const metadata = { title: 'About Suzanne Coxshall' };
+export default function About() {
+  return <>
+    <Intro title="About me"><p>I’m Suzanne Coxshall. I’ve been a teacher for over 20 years and specialise in helping children with literacy and numeracy difficulties.</p></Intro>
+    <article className="wrap">
+      <h2>From Jersey to the classroom</h2>
+      <p>I was born and brought up in Jersey. After my A levels, I went to university in Edinburgh, where I gained a master’s degree in interpreting and translating French and Spanish.</p>
+      <p>I then completed my PGCE in Canterbury and began my teaching career abroad, working in Spain, France and Switzerland. I returned home to Jersey in my late twenties and married my husband. We have three lovely girls.</p>
+      <h2>My work today</h2>
+      <p>I currently teach part time in Jersey. I’m a qualified dyslexia (BDA) and dyscalculia (DA) tutor and I’m qualified to assess for both dyslexia and dyscalculia.</p>
+      <p>I’m a member of Patoss and a SASC-approved assessor. I hold a current enhanced DBS certificate and have full professional indemnity insurance.</p>
+      <NextSteps />
+    </article>
+  </>;
+}

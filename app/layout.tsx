@@ -1,7 +1,18 @@
-import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
-import "./globals.css";
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
-export const metadata: Metadata = { title: { default: "For the Love of Learning | Learning assessments in Jersey", template: "%s | For the Love of Learning" }, description: "Specialist dyslexia and dyscalculia assessments for children and young people in Jersey." };
-export default function RootLayout({ children }: LayoutProps<"/">) { return <html lang="en" className={manrope.variable + " " + fraunces.variable + " h-full antialiased"}><body className="min-h-full flex flex-col">{children}</body></html>; }
+import { EB_Garamond } from 'next/font/google';
+import { Header, Footer } from '@/components/site';
+import './globals.css';
+
+const garamond = EB_Garamond({ subsets: ['latin'], style: ['normal', 'italic'] });
+export const metadata = {
+  title: { default: 'Dyslexia and dyscalculia assessments in Jersey | For the Love of Learning', template: '%s | For the Love of Learning' },
+  description: 'I’m Suzanne Coxshall. I assess children with literacy and numeracy difficulties in St Mary, Jersey. Find out what to expect and how to contact me.',
+};
+
+export default function Layout({ children }: LayoutProps<'/'>) {
+  return <html lang="en-GB"><body className={garamond.className}>
+    <a className="skip" href="#content">Skip to content</a>
+    <Header />
+    <main id="content">{children}</main>
+    <Footer />
+  </body></html>;
+}

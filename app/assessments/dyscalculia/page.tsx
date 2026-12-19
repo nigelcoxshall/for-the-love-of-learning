@@ -1,3 +1,33 @@
-import { Shell, Cta } from "@/components/site";
-const data={dyslexia:{title:"Dyslexia assessments",intro:"A careful assessment can help explain patterns in reading, spelling and writing — and show what support is likely to help.",what:"Dyslexia is a learning difference that can affect reading and spelling, alongside processing, memory and organisation. It is not a measure of intelligence.",signs:["Slow or effortful reading","Persistent spelling difficulties","Difficulty remembering sequences or instructions","A gap between ideas and written work"]},dyscalculia:{title:"Dyscalculia assessments",intro:"Understanding number and mathematical thinking can replace frustration with practical, individual support.",what:"Dyscalculia is a learning difference affecting the understanding and use of numbers and mathematical concepts. It can look different from one learner to another.",signs:["Difficulty developing number sense","Uncertainty with basic facts and calculations","Trouble reading clocks, timetables or money","Mathematics causes disproportionate anxiety"]}};
-export default function Page(){const d=data.dyscalculia; return <Shell><section className="bg-mist px-5 py-20"><div className="mx-auto max-w-4xl lg:px-8"><p className="eyebrow">Specialist assessment</p><h1 className="mt-4 font-serif text-5xl text-foreground sm:text-6xl">{d.title}</h1><p className="mt-6 max-w-2xl text-xl leading-8 text-copy">{d.intro}</p></div></section><section className="px-5 py-20"><div className="mx-auto grid max-w-5xl gap-14 lg:grid-cols-2 lg:px-8"><div><p className="eyebrow">What it means</p><h2 className="mt-4 font-serif text-4xl">A fuller picture of how your child learns.</h2><p className="mt-5 leading-8 text-copy">{d.what}</p></div><div><p className="eyebrow">Things you may notice</p><ul className="mt-5 grid gap-3">{d.signs.map(s=><li key={s} className="rounded-2xl border border-divider p-5 font-semibold text-copy">{s}</li>)}</ul></div></div></section><section className="bg-panel px-5 py-20"><div className="mx-auto max-w-5xl lg:px-8"><p className="eyebrow">What happens next</p><h2 className="mt-4 font-serif text-4xl">A supportive process, explained clearly.</h2><div className="mt-10 grid gap-5 sm:grid-cols-3">{["A conversation","The assessment","A practical report"].map((x,i)=><div key={x} className="rounded-3xl bg-white p-7"><span className="text-sm font-bold text-action">0{i+1}</span><h3 className="mt-4 font-serif text-2xl">{x}</h3><p className="mt-3 leading-6 text-copy">Details of the session and outcomes will be confirmed with you before booking.</p></div>)}</div><p className="mt-8 max-w-2xl leading-7 text-copy">Afterwards, you will receive a clear explanation of findings and suggested next steps. The assessment fee is £800, with the report format and timescale confirmed before an assessment is arranged.</p></div></section><Cta/></Shell>}
+import { Guide, Signs } from '@/components/site';
+
+export const metadata = { title: 'Dyscalculia assessments in Jersey' };
+const definition = 'a specific and persistent difficulty in understanding numbers which can lead to a diverse range of difficulties with mathematics. It will be unexpected in relation to age, level of education and experience and occurs across all ages and abilities. Mathematics difficulties are best thought of as a continuum, not a distinct category, and they have many causal factors. Dyscalculia falls at one end of the spectrum and will be distinguishable from other maths issues due to the severity of difficulties with number sense, including subitising, symbolic and non-symbolic magnitude comparison, and ordering. It can occur singly but can also co-occur with other specific learning difficulties, mathematics anxiety, and medical conditions.';
+
+export default function Dyscalculia() {
+  return <Guide name="dyscalculia" definition={definition} intro="Dyscalculia is a persistent difficulty with understanding numbers. Your child might need to count the dots on a dice each time, rather than recognising at a glance how many there are.">
+    <Signs title="Understanding numbers">
+      <li>Struggle with place value, for example knowing what the 5 means in 52.</li>
+      <li>Find fractions, decimals, ratios and percentages difficult.</li>
+      <li>Have particular difficulty rounding numbers or estimating.</li>
+      <li>Struggle to remember and recall basic number facts.</li>
+    </Signs>
+    <Signs title="Working things out">
+      <li>Use their fingers for simple sums or struggle with mental calculations.</li>
+      <li>Lose their place partway through a calculation.</li>
+      <li>Quickly forget a method they’d previously mastered.</li>
+      <li>Complete a sum by following steps without being able to explain them.</li>
+    </Signs>
+    <Signs title="Time and money">
+      <li>Find it hard to tell the time on an analogue clock.</li>
+      <li>Struggle to judge how long something will take or how much time has passed.</li>
+      <li>Find it difficult to understand money or work out change.</li>
+    </Signs>
+    <Signs title="In the classroom">
+      <li>Feel anxious about maths or lack confidence.</li>
+      <li>Need more time to answer questions.</li>
+      <li>Find word problems difficult to read and understand.</li>
+      <li>Struggle to link words such as “subtract” to symbols such as −.</li>
+      <li>Hold back from asking questions when they don’t understand.</li>
+    </Signs>
+  </Guide>;
+}

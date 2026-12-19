@@ -1,1 +1,22 @@
-import { Shell, Cta } from "@/components/site"; const qs=[['How do I know whether my child needs an assessment?','If you have noticed persistent difficulties or a mismatch between effort and progress, a conversation can help you decide whether an assessment is appropriate.'],['How long does an assessment take?','The exact length and format will be confirmed before booking, based on your child’s age and needs.'],['What happens afterwards?','You will receive a clear explanation of the findings and practical recommendations.'],['Will the school receive a report?','A report can be shared with school if you choose. This will be discussed with you first.'],['How much does it cost?','The assessment fee is £800. Please enquire if you would like to discuss what is included before booking.'],['Can I discuss my concerns before booking?','Yes. An initial conversation is encouraged so you can ask questions and understand the next step.']]; export default function Page(){return <Shell><section className="bg-mist px-5 py-20"><div className="mx-auto max-w-4xl lg:px-8"><p className="eyebrow">Frequently asked questions</p><h1 className="mt-4 font-serif text-5xl text-foreground">Clear answers to common questions.</h1></div></section><section className="px-5 py-20"><div className="mx-auto max-w-3xl lg:px-8">{qs.map(([q,a])=><details key={q} className="group border-b border-divider py-6"><summary className="cursor-pointer list-none pr-8 font-serif text-2xl text-foreground">{q}<span className="float-right text-action">+</span></summary><p className="mt-4 max-w-2xl leading-7 text-copy">{a}</p></details>)}</div></section><Cta/></Shell>}
+import { Intro, NextSteps } from '@/components/site';
+
+export const metadata = { title: 'Frequently asked questions' };
+const questions = [
+  ['How do I know whether my child needs an assessment?', 'If the same difficulties keep cropping up despite practice and support, it’s worth talking them through. You don’t have to know whether it’s dyslexia or dyscalculia before you call me.'],
+  ['What should I do before the assessment?', 'I’ll ask you and your child’s school to complete a questionnaire each. It helps to include examples of things your child finds easy as well as things they find difficult.'],
+  ['Where will we meet?', 'I usually see children at my home in St Mary, Jersey. An online dyslexia assessment may be possible, depending on your child’s needs.'],
+  ['How long will it take?', 'I usually allow two to three hours for dyslexia and a further two hours if I’m also assessing for dyscalculia. We can meet over one or two sessions. If you’re enquiring about dyscalculia alone, please ask me about timings.'],
+  ['How much does an assessment cost?', 'The assessment fee is £800. Please ask me to confirm the total if you’re considering both assessments.'],
+  ['When will the report be ready?', 'I usually complete the report within a week of the assessment. It explains my findings and includes suggestions for supporting your child.'],
+  ['Can I share the report with school?', 'Yes. You can share the report with your child’s teacher and use the recommendations to discuss what might help in class.'],
+];
+
+export default function Questions() {
+  return <>
+    <Intro title="Frequently asked questions"><p>If there’s something else you’d like to ask, you’re very welcome to phone or email me.</p></Intro>
+    <article className="wrap">
+      {questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+      <NextSteps />
+    </article>
+  </>;
+}

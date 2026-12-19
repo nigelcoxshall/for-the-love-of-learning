@@ -1,1 +1,24 @@
-import { Shell, Form } from "@/components/site"; export default function Page(){return <Shell><section className="bg-mist px-5 py-20"><div className="mx-auto max-w-4xl lg:px-8"><p className="eyebrow">Make an enquiry</p><h1 className="mt-4 font-serif text-5xl text-foreground sm:text-6xl">Let’s start with a conversation.</h1><p className="mt-6 max-w-2xl text-xl leading-8 text-copy">Share a little about what you have noticed. There is no pressure to book — this is simply a first step.</p></div></section><section className="px-5 py-20"><div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[1.1fr_.9fr] lg:px-8"><div className="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-divider sm:p-10"><Form/></div><div><p className="eyebrow">What happens next</p><ol className="mt-6 grid gap-6"><li><span className="font-bold text-action">01</span><h2 className="mt-2 font-serif text-2xl">Suzanne reads your enquiry</h2><p className="mt-2 leading-6 text-copy">Your message will help shape an initial conversation.</p></li><li><span className="font-bold text-action">02</span><h2 className="mt-2 font-serif text-2xl">You talk through your concerns</h2><p className="mt-2 leading-6 text-copy">Questions are welcome before any decision is made.</p></li><li><span className="font-bold text-action">03</span><h2 className="mt-2 font-serif text-2xl">You choose the next step</h2><p className="mt-2 leading-6 text-copy">The assessment fee is £800. Availability and the next steps will be confirmed with you.</p></li></ol><div className="mt-10 border-t border-divider pt-6"><p className="eyebrow">Jersey, Channel Islands</p><p className="mt-3 leading-7 text-copy">You can contact Suzanne on 07797 817574 or suzanne.coxshall@gmail.com. Assessments are based in St Mary, Jersey.</p></div></div></div></section></Shell>}
+import { ContactDetails, Intro } from '@/components/site';
+import Link from 'next/link';
+
+export const metadata = { title: 'Contact Suzanne in Jersey' };
+export default function Contact() {
+  return <>
+    <Intro title="Contact me">
+      <p>If you’re wondering whether an assessment would help, please give me a call or send me an email.</p>
+      <div className="actions"><ContactDetails /></div>
+    </Intro>
+    <article className="wrap">
+      <h2>What should I include?</h2>
+      <p>Your name, how best to reach you and a brief outline of what you’ve noticed are enough. Please don’t send school reports or sensitive information with your first email.</p>
+      <h2>What happens next?</h2>
+      <p>We’ll talk about your concerns and whether an assessment would be helpful. If you’d like to go ahead, we’ll agree a time and I’ll explain what to do before we meet.</p>
+      <Link href="/assessments">What an assessment involves →</Link>
+      <details id="privacy"><summary>Privacy and website terms</summary>
+        <p>This website provides general information. Reading about the signs of dyslexia or dyscalculia isn’t a diagnosis, and making an enquiry doesn’t book an appointment.</p>
+        <p>The phone and email links open your own apps. I use the details you give me to respond to your enquiry. Please contact me if you have questions about your information or need another way to read this site.</p>
+        <p>This site uses Vercel for hosting. The host may process technical information such as your IP address when serving pages. I haven’t added advertising cookies or visitor analytics.</p>
+      </details>
+    </article>
+  </>;
+}
